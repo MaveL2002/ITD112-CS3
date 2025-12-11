@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* 🌿 Updated Scrollbar to Pastel Green/Black Theme */
+:root {
+  --scrollbar-track-bg: #E5F3E7; /* Light Pastel Green */
+  --scrollbar-thumb-bg: linear-gradient(
+    to bottom,
+    #A7C7A8, /* Soft Green */
+    #4F7942 /* Darker Green */
+  );
+}
+
+body {
+  @apply m-0;
+  /* Retained font family */
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* 💚 Updated @theme block for Pastel Green Palette and Black Text */
+@theme {
+  --color-primary: #E5F3E7; /* 1. Very Light Pastel Green (Background) */
+  --color-secondary: #C8E6C9; /* 2. Soft Pastel Green (Section/Card BG) */
+  --color-accent: #A7C7A8; /* 3. Medium Soft Green (Borders/Highlights) */
+  --color-highlight-1: #8FBC8F; /* 4. Darker Green for Highlighting */
+  --color-highlight-2: #4F7942; /* 5. Deep Forest Green for strong accents */
+  --text-color: #000000; /* Primary Text Color set to BLACK */
+  --text-gray: #111111; /* Dark Gray set to near-black */
+}
+
+/* 🖤 Text color utility classes updated to use Black/Near-Black */
+.text-gray { color: var(--text-gray); } /* #111111 */
+.text-gray-300 { color: #111111; }
+.text-gray-400 { color: #111111; }
+.text-gray-500 { color: #111111; }
+.text-gray-600 { color: #111111; }
+.text-gray-700 { color: #111111; }
+.text-gray-800 { color: #111111; }
+.text-gray-900 { color: var(--text-color); } /* #000000 */
+.text-primary { color: var(--text-color); } /* #000000 */
+.text-light { color: var(--text-color); } /* #000000 */
+.text-default { color: var(--text-color); } /* #000000 */
+
+/* Custom utility classes (now point to the new green theme) */
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-highlight-1 { background-color: var(--color-highlight-1); }
+.bg-highlight-2 { background-color: var(--color-highlight-2); }
+
+.text-primary { color: var(--text-color); }
+.text-light { color: var(--text-color); }
+
+.border-accent { border-color: var(--color-accent); }
+.border-highlight-1 { border-color: var(--color-highlight-1); }
+
+/* Updated text-stroke to use the new green accent color */
+.text-stroke {
+  -webkit-text-stroke: 0.5px;
+  -webkit-text-stroke-color: #000000;
+  color: #000000;
+}
+
+/* 🔝 UI LAYOUT STYLES FOR TOP NAVIGATION BAR */
+.top-navigation-bar {
+  /* Use Flexbox for horizontal arrangement */
+  @apply flex flex-row items-center justify-between;
+  /* Set a fixed height and use the secondary background color */
+  @apply h-16 p-4 shadow-md bg-secondary border-b border-accent;
+  width: 100%;
+}
+
+.nav-links-container {
+  /* Use Flexbox to space out individual links horizontally */
+  @apply flex space-x-6;
+}
+
+.nav-link {
+  /* Style for individual navigation items */
+  @apply text-lg font-medium text-gray-900 transition duration-150 ease-in-out;
+}
+
+.nav-link:hover {
+  /* Highlight effect for links */
+  @apply text-highlight-2;
+}
+/* END UI LAYOUT STYLES */
+
+/* Scrollbar styles (now use the green variables) */
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--scrollbar-track-bg);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 10px;
+}
