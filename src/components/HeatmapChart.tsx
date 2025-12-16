@@ -187,7 +187,7 @@ const HeatmapChart: React.FC<HeatmapChartProps> = ({ seriesArray }) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-gray-400">Loading age and sex data...</p>
+        <p className="text-white-400">Loading age and sex data...</p>
       </div>
     );
   }
@@ -229,26 +229,28 @@ const HeatmapChart: React.FC<HeatmapChartProps> = ({ seriesArray }) => {
   const maxValue = Math.max(...allValues);
 
   // Create a color scale function
-  const getColor = (value: number) => {
-    if (maxValue === minValue) return 'rgb(100, 100, 100)';
-    
-    const normalized = (value - minValue) / (maxValue - minValue);
-    
-    // Color gradient: blue (low) -> yellow (medium) -> red (high)
-    if (normalized < 0.5) {
-      const ratio = normalized * 2;
-      const r = Math.round(0 + ratio * 255);
-      const g = Math.round(100 + ratio * 155);
-      const b = Math.round(255 - ratio * 100);
-      return `rgb(${r}, ${g}, ${b})`;
-    } else {
-      const ratio = (normalized - 0.5) * 2;
-      const r = Math.round(255);
-      const g = Math.round(255 - ratio * 100);
-      const b = Math.round(155 - ratio * 155);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-  };
+ // Green gradient: light green -> medium green -> dark green
+const getColor = (value: number) => {
+  if (maxValue === minValue) return 'rgb(200, 230, 200)'; // neutral light green
+
+  const normalized = (value - minValue) / (maxValue - minValue);
+
+  if (normalized < 0.5) {
+    const ratio = normalized * 2;
+    const r = Math.round(200 - ratio * 50); // 200 -> 150
+    const g = Math.round(230 - ratio * 30); // 230 -> 200
+    const b = Math.round(200 - ratio * 50); // 200 -> 150
+    return `rgb(${r}, ${g}, ${b})`;
+  } else {
+    const ratio = (normalized - 0.5) * 2;
+    const r = Math.round(150 - ratio * 50); // 150 -> 100
+    const g = Math.round(200 - ratio * 100); // 200 -> 100
+    const b = Math.round(150 - ratio * 50); // 150 -> 100
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+};
+
+
 
   // Create a lookup map for quick access
   const dataMap = new Map<string, number>();
@@ -337,7 +339,7 @@ const HeatmapChart: React.FC<HeatmapChartProps> = ({ seriesArray }) => {
                         <>
                           {value.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                           {/* Tooltip */}
-                          <div className="absolute hidden group-hover:block bg-gray-900 text-black text-xs rounded p-2 z-10 bottom-full mb-1 whitespace-nowrap border border-gray-700">
+                          <div className="absolute hidden group-hover:block bg-white text-black text-xs rounded p-2 z-10 bottom-full mb-1 whitespace-nowrap border border-gray-400">
                             <div><strong>Sex: {seriesName}</strong></div>
                             <div>Age Group: {xVal}</div>
                             <div>Emigrants: {value.toLocaleString()}</div>

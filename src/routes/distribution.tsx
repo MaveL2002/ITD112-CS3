@@ -12,7 +12,6 @@ function DistributionCharts() {
   const { distributionData, loading, error, years, statistics } =
     useDistributionData(selectedYear);
 
-  // Convert country distribution data to density curves
   const countryDensityData = useMemo(() => {
     return distributionData.slice(0, 5).map((series) => ({
       id: series.id,
@@ -26,7 +25,7 @@ function DistributionCharts() {
   if (loading) {
     return (
       <div className="p-6 bg-primary min-h-screen flex items-center justify-center">
-        <div className="text-gray-300">Loading distribution data...</div>
+        <div className="text-gray-400">Loading distribution data...</div>
       </div>
     );
   }
@@ -34,7 +33,7 @@ function DistributionCharts() {
   if (error) {
     return (
       <div className="p-6 bg-primary min-h-screen flex items-center justify-center">
-        <div className="text-red-400">Error loading data: {error}</div>
+        <div className="text-red-500">Error loading data: {error}</div>
       </div>
     );
   }
@@ -42,72 +41,64 @@ function DistributionCharts() {
   return (
     <div className="p-6 bg-primary min-h-screen">
       <div className="max-w-7xl mx-auto">
+
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-black mb-2">
             Distribution Density Plots
           </h1>
-          <p className="text-gray-300 text-lg">
+          <p className="text-[#333333] text-lg">
             Visualize country distribution patterns using density curves
           </p>
         </div>
 
         {/* Filters */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700 mb-6">
+        <div className="bg-[#BEF4D1] rounded-xl p-6 border border-[#9DE6B8] mb-6">
           <h2 className="text-xl font-semibold text-black mb-4">Filters</h2>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-[#333333] mb-2">
                 Year
               </label>
               <select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(Number(e.target.value))}
-                className="w-full p-3 border border-gray-600 rounded-lg bg-primary text-black focus:ring-highlights focus:border-highlights"
+                className="w-full p-3 rounded-lg bg-white border border-[#9DE6B8] text-black"
               >
                 {years.map((year) => (
-                  <option
-                    key={year}
-                    value={year}
-                    className="bg-primary text-black"
-                  >
+                  <option key={year} value={year}>
                     {year}
                   </option>
                 ))}
               </select>
             </div>
+
             <div className="flex items-end">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-[#333333]">
                 Select a year to view the country distribution for that period.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Charts Grid */}
+        {/* Charts */}
         <div className="grid grid-cols-1 gap-6 mb-6">
-          {/* Country Distribution Density Plot */}
-          <div className="bg-secondary rounded-lg p-6 border border-gray-700">
+          <div className="bg-[#BEF4D1] rounded-xl p-6 border border-[#9DE6B8]">
             <h2 className="text-xl font-semibold text-black mb-4">
               Country Distribution Density Over Time
             </h2>
+
             <div className="h-96">
               <ResponsiveLine
                 data={countryDensityData}
                 margin={{ top: 50, right: 180, bottom: 70, left: 80 }}
                 xScale={{ type: "linear", min: 1960, max: 2040 }}
-                yScale={{
-                  type: "linear",
-                  min: "auto",
-                  max: "auto",
-                }}
+                yScale={{ type: "linear", min: "auto", max: "auto" }}
                 curve="monotoneX"
-                axisTop={null}
-                axisRight={null}
                 axisBottom={{
                   tickSize: 5,
                   tickPadding: 10,
-                  tickRotation: 0,
                   legend: "Year",
                   legendOffset: 50,
                   legendPosition: "middle",
@@ -115,41 +106,35 @@ function DistributionCharts() {
                 axisLeft={{
                   tickSize: 5,
                   tickPadding: 10,
-                  tickRotation: 0,
                   legend: "Count",
                   legendOffset: -60,
                   legendPosition: "middle",
                 }}
                 enablePoints={false}
-                enableArea={true}
+                enableArea
                 areaOpacity={0.15}
                 colors={{ scheme: "nivo" }}
                 lineWidth={3}
                 enableGridX={false}
-                enableGridY={true}
+                enableGridY
                 gridYValues={5}
                 theme={{
                   axis: {
                     ticks: {
-                      text: {
-                        fill: "#9ca3af",
-                      },
+                      text: { fill: "#374151" },
                     },
                     legend: {
-                      text: {
-                        fill: "#d1d5db",
-                      },
+                      text: { fill: "#374151" },
                     },
                   },
                   grid: {
                     line: {
-                      stroke: "#374151",
-                      strokeWidth: 1,
+                      stroke: "#9DE6B8",
                     },
                   },
                   legends: {
                     text: {
-                      fill: "#d1d5db",
+                      fill: "#374151",
                     },
                   },
                 }}
@@ -157,57 +142,55 @@ function DistributionCharts() {
                   {
                     anchor: "bottom-right",
                     direction: "column",
-                    justify: false,
                     translateX: 140,
-                    translateY: 0,
-                    itemsSpacing: 2,
-                    itemDirection: "left-to-right",
                     itemWidth: 120,
                     itemHeight: 20,
-                    itemOpacity: 0.85,
                     symbolSize: 12,
-                    symbolShape: "circle",
                   },
                 ]}
-                useMesh={true}
+                useMesh
               />
             </div>
           </div>
         </div>
 
         {/* Statistical Summary */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700">
+        <div className="bg-[#BEF4D1] rounded-xl p-6 border border-[#9DE6B8]">
           <h3 className="text-lg font-semibold text-black mb-4">
             Distribution Statistics
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Mean</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+            <div>
+              <p className="text-sm text-[#333333]">Mean</p>
               <p className="text-2xl font-bold text-black">
                 {statistics.mean.toLocaleString()}
               </p>
             </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Median</p>
+            <div>
+              <p className="text-sm text-[#333333]">Median</p>
               <p className="text-2xl font-bold text-black">
                 {statistics.median.toLocaleString()}
               </p>
             </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Standard Deviation</p>
+            <div>
+              <p className="text-sm text-[#333333]">Standard Deviation</p>
               <p className="text-2xl font-bold text-black">
                 {statistics.standardDeviation.toLocaleString()}
               </p>
             </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Range</p>
+            <div>
+              <p className="text-sm text-[#333333]">Range</p>
               <p className="text-2xl font-bold text-black">
                 {statistics.range.toLocaleString()}
               </p>
             </div>
           </div>
         </div>
+
       </div>
     </div>
   );
 }
+
+export default DistributionCharts;

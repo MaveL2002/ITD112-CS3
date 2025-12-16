@@ -1,0 +1,99 @@
+ITD112 - CS2
+├── .git/
+├── .gitignore
+├── .cta.json
+├── CSV_FORMAT_GUIDE.md
+├── FIRESTORE_RULES_SETUP.md
+├── README.MD
+├── convert-csvs.js
+├── firestore.rules
+├── index.html
+├── ITD112 DVT 2025 - Lecture 2 (1).pdf
+├── package-lock.json
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+├── vite.config.ts
+├── useComparisonData.md
+├── Age-Clean.csv
+├── CivilStatus-Clean.csv
+├── Countries-Clean.csv
+├── Education-Clean.csv
+├── MajorCountries-Clean.csv
+├── Occupation-Clean.csv
+├── PlaceOfOrigin-Clean.csv
+├── Sex-Clean.csv
+├── civil_status_data.csv
+├── Emigrant-1981-2020-Age (1).csv
+├── Emigrant-1981-2020-AllCountries (1).csv
+├── Emigrant-1981-2020-MajorCountry (1).csv
+├── Emigrant-1981-2020-Occu (1).csv
+├── Emigrant-1981-2020-Sex (1).csv
+├── Emigrant-1988-2020-CivilStatus (1).csv
+├── Emigrant-1988-2020-Educ (1).csv
+├── Emigrant-1988-2020-PlaceOfOrigin (1).csv
+
+public/
+├── robots.txt
+└── data/
+    ├── Provinces.json
+    └── worldCountries.json
+
+src/
+├── api/
+│   ├── baseService.ts
+│   ├── destinationService.ts
+│   └── originService.ts
+├── components/
+│   ├── DataPopulationButton.tsx
+│   ├── HeatmapChart.tsx
+│   ├── header.tsx
+│   ├── loadingScreen.tsx
+│   ├── navBar.tsx
+│   └── charts/
+│       ├── choroplethMap.tsx
+│       └── originChoropleth.tsx
+├── context/
+│   └── navBarContext.tsx
+├── hooks/
+│   ├── useComparisonData.ts
+│   ├── useCompositionData.ts
+│   ├── useDashboardStats.ts
+│   ├── useDistributionData.ts
+│   ├── useGeoJSON.ts
+│   ├── useIsMobile.ts
+│   ├── useNavBarWidth.ts
+│   ├── useParseAllDestinationData.ts
+│   ├── useParseOriginProvinceData.ts
+│   ├── useRelationshipData.ts
+│   ├── useTrendData.ts
+│   └── useYearFilter.ts
+├── routes/
+│   ├── __root.tsx
+│   ├── index.tsx
+│   ├── comparison.tsx
+│   ├── composition.tsx
+│   ├── distribution.tsx
+│   ├── geographic.tsx
+│   ├── heatmap.tsx
+│   ├── MLPForecasting.tsx
+│   ├── parallel.tsx
+│   ├── radar.tsx
+│   ├── relationships.tsx
+│   ├── trends.tsx
+│   └── upload.tsx
+├── utils/
+│   ├── countryMapping.ts
+│   ├── csvDataPopulation.ts
+│   └── normalizeProvince.ts
+├── firebase.ts
+├── main.tsx
+├── reportWebVitals.ts
+├── routeTree.gen.ts
+└── styles.css
+
+Notes:
+- This tree omits the expanded contents of `.git/objects` and other Git internals.
+- File names match the current workspace snapshot collected on 2025-12-11.
+
+Generated: 2025-12-11

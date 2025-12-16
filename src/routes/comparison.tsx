@@ -3,13 +3,11 @@ import { useState } from "react";
 import { ResponsiveBar } from "@nivo/bar";
 import { useComparisonData } from "../hooks/useComparisonData";
 
-// --- FIX 1: Define a Nivo-compatible type ---
 export type ComparisonData = {
   country: string;
   emigrants: number;
   [key: string]: string | number;
 };
-
 
 export const Route = createFileRoute("/comparison")({
   component: ComparisonCharts,
@@ -21,49 +19,53 @@ function ComparisonCharts() {
 
   if (loading) {
     return (
-      <div className="p-6 bg-primary min-h-screen flex items-center justify-center">
-        <div className="text-gray-300">Loading comparison data...</div>
+      <div className="p-6 min-h-screen flex items-center justify-center">
+        <p className="text-gray-500">Loading comparison data...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="p-6 bg-primary min-h-screen flex items-center justify-center">
-        <div className="text-red-400">Error loading data: {error}</div>
+      <div className="p-6 min-h-screen flex items-center justify-center">
+        <p className="text-red-500">Error loading data: {error}</p>
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-primary min-h-screen">
+    // 🌿 Neutral page background
+    <div className="p-6 min-h-screen bg-gray-50 font-sans">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-black mb-2">
+          <h1 className="text-3xl font-bold text-black mb-1">
             Comparison Charts
           </h1>
-          <p className="text-gray-300 text-lg">
-            Compare emigrant data across different countries and categories
+          <p className="text-gray-600">
+            Compare emigrant data across different countries and years
           </p>
         </div>
 
         {/* Filters */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700 mb-6">
-          <h2 className="text-xl font-semibold text-black mb-4">Filters</h2>
+        <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Filters
+          </h2>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-800 mb-2">
                 Year
               </label>
               <select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(Number(e.target.value))}
-                className="w-full p-3 border border-gray-600 rounded-lg bg-primary text-black"
+                className="w-full p-3 rounded-lg border border-green-300 bg-white text-gray-900 focus:ring-green-500 focus:border-green-500"
               >
                 {years.map((year) => (
-                  <option key={year} value={year} className="bg-primary text-black">
+                  <option key={year} value={year}>
                     {year}
                   </option>
                 ))}
@@ -73,12 +75,12 @@ function ComparisonCharts() {
         </div>
 
         {/* Chart */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700 mb-6">
-          <h2 className="text-xl font-semibold text-black mb-4">
+        <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
             Top Countries by Emigrants ({selectedYear})
           </h2>
 
-          <div className="h-[500px]">
+          <div className="h-[500px] bg-white rounded-lg p-4">
             <ResponsiveBar
               data={data}
               keys={["emigrants"]}
@@ -92,84 +94,61 @@ function ComparisonCharts() {
                 from: "color",
                 modifiers: [["darker", 1.6]],
               }}
-
-              // --- FIX 2: theme must ONLY include valid Nivo fields ---
               theme={{
                 axis: {
                   legend: {
-                    text: { fontSize: 16, fontWeight: 600 },
+                    text: { fontSize: 14, fontWeight: 600 },
                   },
                 },
                 grid: {
-                  line: { stroke: "gray", strokeWidth: 1 },
+                  line: { stroke: "#d1d5db", strokeWidth: 1 },
                 },
               }}
-
-              axisTop={null}
-              axisRight={null}
               axisBottom={{
-                tickSize: 5,
-                tickPadding: 10,
                 tickRotation: -45,
                 legend: "Country",
                 legendPosition: "middle",
                 legendOffset: 80,
               }}
               axisLeft={{
-                tickSize: 5,
-                tickPadding: 5,
-                tickRotation: 0,
                 legend: "Number of Emigrants",
                 legendPosition: "middle",
                 legendOffset: -50,
               }}
               labelSkipWidth={12}
               labelSkipHeight={12}
-              labelTextColor={{
-                from: "color",
-                modifiers: [["darker", 1.6]],
-              }}
-              legends={[
-                {
-                  dataFrom: "keys",
-                  anchor: "bottom-right",
-                  direction: "column",
-                  translateX: 120,
-                  itemWidth: 100,
-                  itemHeight: 20,
-                  itemDirection: "left-to-right",
-                  itemOpacity: 0.85,
-                  symbolSize: 20,
-                },
-              ]}
               role="application"
               ariaLabel="Emigrants comparison chart"
-              barAriaLabel={(e) =>
-                `Country: ${e.id}, Emigrants: ${e.formattedValue}`
-              }
             />
           </div>
         </div>
 
         {/* Data Summary */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700">
-          <h3 className="text-lg font-semibold text-black mb-4">
+        <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
             Data Summary
           </h3>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Total Countries</p>
-              <p className="text-2xl font-bold text-black">{data.length}</p>
-            </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Total Emigrants</p>
-              <p className="text-2xl font-bold text-black">
-                {data.reduce((sum, item) => sum + item.emigrants, 0).toLocaleString()}
+            <div className="bg-white rounded-lg p-4 text-center">
+              <p className="text-sm text-gray-600">Total Countries</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data.length}
               </p>
             </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Top Country</p>
-              <p className="text-2xl font-bold text-black">
+
+            <div className="bg-white rounded-lg p-4 text-center">
+              <p className="text-sm text-gray-600">Total Emigrants</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data
+                  .reduce((sum, item) => sum + item.emigrants, 0)
+                  .toLocaleString()}
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 text-center">
+              <p className="text-sm text-gray-600">Top Country</p>
+              <p className="text-2xl font-bold text-gray-900">
                 {data.length > 0 ? data[0].country : "N/A"}
               </p>
             </div>
@@ -180,3 +159,5 @@ function ComparisonCharts() {
     </div>
   );
 }
+
+export default ComparisonCharts;

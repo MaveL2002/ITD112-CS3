@@ -11,11 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UploadRouteImport } from './routes/upload'
 import { Route as TrendsRouteImport } from './routes/trends'
+import { Route as TrainingRouteImport } from './routes/training'
 import { Route as RelationshipsRouteImport } from './routes/relationships'
 import { Route as RadarRouteImport } from './routes/radar'
 import { Route as ParallelRouteImport } from './routes/parallel'
 import { Route as HeatmapRouteImport } from './routes/heatmap'
 import { Route as GeographicRouteImport } from './routes/geographic'
+import { Route as ForecastingRouteImport } from './routes/forecasting'
 import { Route as DistributionRouteImport } from './routes/distribution'
 import { Route as CompositionRouteImport } from './routes/composition'
 import { Route as ComparisonRouteImport } from './routes/comparison'
@@ -29,6 +31,11 @@ const UploadRoute = UploadRouteImport.update({
 const TrendsRoute = TrendsRouteImport.update({
   id: '/trends',
   path: '/trends',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainingRoute = TrainingRouteImport.update({
+  id: '/training',
+  path: '/training',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RelationshipsRoute = RelationshipsRouteImport.update({
@@ -54,6 +61,11 @@ const HeatmapRoute = HeatmapRouteImport.update({
 const GeographicRoute = GeographicRouteImport.update({
   id: '/geographic',
   path: '/geographic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForecastingRoute = ForecastingRouteImport.update({
+  id: '/forecasting',
+  path: '/forecasting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DistributionRoute = DistributionRouteImport.update({
@@ -82,11 +94,13 @@ export interface FileRoutesByFullPath {
   '/comparison': typeof ComparisonRoute
   '/composition': typeof CompositionRoute
   '/distribution': typeof DistributionRoute
+  '/forecasting': typeof ForecastingRoute
   '/geographic': typeof GeographicRoute
   '/heatmap': typeof HeatmapRoute
   '/parallel': typeof ParallelRoute
   '/radar': typeof RadarRoute
   '/relationships': typeof RelationshipsRoute
+  '/training': typeof TrainingRoute
   '/trends': typeof TrendsRoute
   '/upload': typeof UploadRoute
 }
@@ -95,11 +109,13 @@ export interface FileRoutesByTo {
   '/comparison': typeof ComparisonRoute
   '/composition': typeof CompositionRoute
   '/distribution': typeof DistributionRoute
+  '/forecasting': typeof ForecastingRoute
   '/geographic': typeof GeographicRoute
   '/heatmap': typeof HeatmapRoute
   '/parallel': typeof ParallelRoute
   '/radar': typeof RadarRoute
   '/relationships': typeof RelationshipsRoute
+  '/training': typeof TrainingRoute
   '/trends': typeof TrendsRoute
   '/upload': typeof UploadRoute
 }
@@ -109,11 +125,13 @@ export interface FileRoutesById {
   '/comparison': typeof ComparisonRoute
   '/composition': typeof CompositionRoute
   '/distribution': typeof DistributionRoute
+  '/forecasting': typeof ForecastingRoute
   '/geographic': typeof GeographicRoute
   '/heatmap': typeof HeatmapRoute
   '/parallel': typeof ParallelRoute
   '/radar': typeof RadarRoute
   '/relationships': typeof RelationshipsRoute
+  '/training': typeof TrainingRoute
   '/trends': typeof TrendsRoute
   '/upload': typeof UploadRoute
 }
@@ -124,11 +142,13 @@ export interface FileRouteTypes {
     | '/comparison'
     | '/composition'
     | '/distribution'
+    | '/forecasting'
     | '/geographic'
     | '/heatmap'
     | '/parallel'
     | '/radar'
     | '/relationships'
+    | '/training'
     | '/trends'
     | '/upload'
   fileRoutesByTo: FileRoutesByTo
@@ -137,11 +157,13 @@ export interface FileRouteTypes {
     | '/comparison'
     | '/composition'
     | '/distribution'
+    | '/forecasting'
     | '/geographic'
     | '/heatmap'
     | '/parallel'
     | '/radar'
     | '/relationships'
+    | '/training'
     | '/trends'
     | '/upload'
   id:
@@ -150,11 +172,13 @@ export interface FileRouteTypes {
     | '/comparison'
     | '/composition'
     | '/distribution'
+    | '/forecasting'
     | '/geographic'
     | '/heatmap'
     | '/parallel'
     | '/radar'
     | '/relationships'
+    | '/training'
     | '/trends'
     | '/upload'
   fileRoutesById: FileRoutesById
@@ -164,11 +188,13 @@ export interface RootRouteChildren {
   ComparisonRoute: typeof ComparisonRoute
   CompositionRoute: typeof CompositionRoute
   DistributionRoute: typeof DistributionRoute
+  ForecastingRoute: typeof ForecastingRoute
   GeographicRoute: typeof GeographicRoute
   HeatmapRoute: typeof HeatmapRoute
   ParallelRoute: typeof ParallelRoute
   RadarRoute: typeof RadarRoute
   RelationshipsRoute: typeof RelationshipsRoute
+  TrainingRoute: typeof TrainingRoute
   TrendsRoute: typeof TrendsRoute
   UploadRoute: typeof UploadRoute
 }
@@ -187,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/trends'
       fullPath: '/trends'
       preLoaderRoute: typeof TrendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/training': {
+      id: '/training'
+      path: '/training'
+      fullPath: '/training'
+      preLoaderRoute: typeof TrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/relationships': {
@@ -222,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/geographic'
       fullPath: '/geographic'
       preLoaderRoute: typeof GeographicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forecasting': {
+      id: '/forecasting'
+      path: '/forecasting'
+      fullPath: '/forecasting'
+      preLoaderRoute: typeof ForecastingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/distribution': {
@@ -260,11 +300,13 @@ const rootRouteChildren: RootRouteChildren = {
   ComparisonRoute: ComparisonRoute,
   CompositionRoute: CompositionRoute,
   DistributionRoute: DistributionRoute,
+  ForecastingRoute: ForecastingRoute,
   GeographicRoute: GeographicRoute,
   HeatmapRoute: HeatmapRoute,
   ParallelRoute: ParallelRoute,
   RadarRoute: RadarRoute,
   RelationshipsRoute: RelationshipsRoute,
+  TrainingRoute: TrainingRoute,
   TrendsRoute: TrendsRoute,
   UploadRoute: UploadRoute,
 }

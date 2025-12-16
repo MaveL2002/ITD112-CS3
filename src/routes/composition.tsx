@@ -20,52 +20,53 @@ function CompositionCharts() {
 
   if (loading) {
     return (
-      <div className="p-6 bg-primary min-h-screen flex items-center justify-center">
-        <div className="text-gray-300">Loading composition data...</div>
+      <div className="p-6 min-h-screen flex items-center justify-center">
+        <p className="text-gray-500">Loading composition data...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="p-6 bg-primary min-h-screen flex items-center justify-center">
-        <div className="text-red-400">Error loading data: {error}</div>
+      <div className="p-6 min-h-screen flex items-center justify-center">
+        <p className="text-red-500">Error loading data: {error}</p>
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-primary min-h-screen">
+    // 🌿 Neutral background
+    <div className="p-6 min-h-screen bg-gray-50 font-sans">
       <div className="max-w-7xl mx-auto">
+
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-black mb-2">
+          <h1 className="text-3xl font-bold text-black mb-1">
             Composition Charts
           </h1>
-          <p className="text-gray-300 text-lg">
+          <p className="text-gray-600">
             View data composition and proportions across different categories
           </p>
         </div>
 
         {/* Filters */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700 mb-6">
-          <h2 className="text-xl font-semibold text-black mb-4">Filters</h2>
+        <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Filters
+          </h2>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-800 mb-2">
                 Year
               </label>
               <select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(Number(e.target.value))}
-                className="w-full p-3 border border-gray-600 rounded-lg bg-primary text-black focus:ring-highlights focus:border-highlights"
+                className="w-full p-3 rounded-lg border border-green-300 bg-white text-gray-900 focus:ring-green-500 focus:border-green-500"
               >
                 {years.map((year) => (
-                  <option
-                    key={year}
-                    value={year}
-                    className="bg-primary text-black"
-                  >
+                  <option key={year} value={year}>
                     {year}
                   </option>
                 ))}
@@ -76,12 +77,14 @@ function CompositionCharts() {
 
         {/* Charts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          {/* Destination Countries Pie Chart */}
-          <div className="bg-secondary rounded-lg p-6 border border-gray-700">
-            <h2 className="text-xl font-semibold text-black mb-4">
+
+          {/* Destination Countries */}
+          <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
               Destination Countries Distribution ({selectedYear})
             </h2>
-            <div className="h-80">
+
+            <div className="h-80 bg-white rounded-lg p-4">
               <ResponsivePie
                 data={destinationData}
                 margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
@@ -90,12 +93,9 @@ function CompositionCharts() {
                 cornerRadius={3}
                 activeOuterRadiusOffset={8}
                 borderWidth={1}
-                borderColor={{
-                  from: "color",
-                  modifiers: [["darker", 0.2]],
-                }}
+                borderColor={{ from: "color", modifiers: [["darker", 0.2]] }}
                 arcLinkLabelsSkipAngle={10}
-                arcLinkLabelsTextColor="#000000"
+                arcLinkLabelsTextColor="#000"
                 arcLinkLabelsThickness={2}
                 arcLinkLabelsColor={{ from: "color" }}
                 arcLabelsSkipAngle={10}
@@ -107,37 +107,24 @@ function CompositionCharts() {
                   {
                     anchor: "bottom",
                     direction: "row",
-                    justify: false,
-                    translateX: 0,
                     translateY: 56,
-                    itemsSpacing: 0,
                     itemWidth: 100,
                     itemHeight: 18,
-                    itemTextColor: "#000000",
-                    itemDirection: "left-to-right",
-                    itemOpacity: 1,
+                    itemTextColor: "#000",
                     symbolSize: 18,
-                    symbolShape: "circle",
-                    effects: [
-                      {
-                        on: "hover",
-                        style: {
-                          itemTextColor: "#000",
-                        },
-                      },
-                    ],
                   },
                 ]}
               />
             </div>
           </div>
 
-          {/* Age Groups Pie Chart */}
-          <div className="bg-secondary rounded-lg p-6 border border-gray-700">
-            <h2 className="text-xl font-semibold text-black mb-4">
+          {/* Age Groups */}
+          <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
               Age Groups Distribution ({selectedYear})
             </h2>
-            <div className="h-80">
+
+            <div className="h-80 bg-white rounded-lg p-4">
               <ResponsivePie
                 data={ageGroupData}
                 margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
@@ -146,12 +133,9 @@ function CompositionCharts() {
                 cornerRadius={3}
                 activeOuterRadiusOffset={8}
                 borderWidth={1}
-                borderColor={{
-                  from: "color",
-                  modifiers: [["darker", 0.2]],
-                }}
+                borderColor={{ from: "color", modifiers: [["darker", 0.2]] }}
                 arcLinkLabelsSkipAngle={10}
-                arcLinkLabelsTextColor="#000000"
+                arcLinkLabelsTextColor="#000"
                 arcLinkLabelsThickness={2}
                 arcLinkLabelsColor={{ from: "color" }}
                 arcLabelsSkipAngle={10}
@@ -163,37 +147,24 @@ function CompositionCharts() {
                   {
                     anchor: "bottom",
                     direction: "row",
-                    justify: false,
-                    translateX: 0,
                     translateY: 56,
-                    itemsSpacing: 0,
                     itemWidth: 100,
                     itemHeight: 18,
-                    itemTextColor: "#000000",
-                    itemDirection: "left-to-right",
-                    itemOpacity: 1,
+                    itemTextColor: "#000",
                     symbolSize: 18,
-                    symbolShape: "circle",
-                    effects: [
-                      {
-                        on: "hover",
-                        style: {
-                          itemTextColor: "#000",
-                        },
-                      },
-                    ],
                   },
                 ]}
               />
             </div>
           </div>
 
-          {/* Civil Status Pie Chart */}
-          <div className="bg-secondary rounded-lg p-6 border border-gray-700">
-            <h2 className="text-xl font-semibold text-black mb-4">
+          {/* Civil Status */}
+          <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
               Civil Status Distribution ({selectedYear})
             </h2>
-            <div className="h-80">
+
+            <div className="h-80 bg-white rounded-lg p-4">
               <ResponsivePie
                 data={civilStatusData}
                 margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
@@ -202,12 +173,9 @@ function CompositionCharts() {
                 cornerRadius={3}
                 activeOuterRadiusOffset={8}
                 borderWidth={1}
-                borderColor={{
-                  from: "color",
-                  modifiers: [["darker", 0.2]],
-                }}
+                borderColor={{ from: "color", modifiers: [["darker", 0.2]] }}
                 arcLinkLabelsSkipAngle={10}
-                arcLinkLabelsTextColor="#000000"
+                arcLinkLabelsTextColor="#000"
                 arcLinkLabelsThickness={2}
                 arcLinkLabelsColor={{ from: "color" }}
                 arcLabelsSkipAngle={10}
@@ -219,25 +187,11 @@ function CompositionCharts() {
                   {
                     anchor: "bottom",
                     direction: "row",
-                    justify: false,
-                    translateX: 0,
                     translateY: 56,
-                    itemsSpacing: 0,
                     itemWidth: 100,
                     itemHeight: 18,
-                    itemTextColor: "#000000",
-                    itemDirection: "left-to-right",
-                    itemOpacity: 1,
+                    itemTextColor: "#000",
                     symbolSize: 18,
-                    symbolShape: "circle",
-                    effects: [
-                      {
-                        on: "hover",
-                        style: {
-                          itemTextColor: "#000",
-                        },
-                      },
-                    ],
                   },
                 ]}
               />
@@ -246,44 +200,32 @@ function CompositionCharts() {
         </div>
 
         {/* Data Summary */}
-        <div className="bg-secondary rounded-lg p-6 border border-gray-700">
-          <h3 className="text-lg font-semibold text-black mb-4">
+        <div className="bg-green-100 rounded-xl p-6 border border-green-300 shadow-sm">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
             Composition Summary
           </h3>
+
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Total Destinations</p>
-              <p className="text-2xl font-bold text-black">
-                {destinationData.length}
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Age Groups</p>
-              <p className="text-2xl font-bold text-black">
-                {ageGroupData.length}
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Civil Statuses</p>
-              <p className="text-2xl font-bold text-black">
-                {civilStatusData.length}
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Top Destination</p>
-              <p className="text-2xl font-bold text-black">
-                {destinationData.length > 0 ? destinationData[0].label : "N/A"}
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm">Most Common Status</p>
-              <p className="text-2xl font-bold text-black">
-                {civilStatusData.length > 0 ? civilStatusData[0].label : "N/A"}
-              </p>
-            </div>
+            {[
+              ["Total Destinations", destinationData.length],
+              ["Age Groups", ageGroupData.length],
+              ["Civil Statuses", civilStatusData.length],
+              ["Top Destination", destinationData[0]?.label ?? "N/A"],
+              ["Most Common Status", civilStatusData[0]?.label ?? "N/A"],
+            ].map(([label, value]) => (
+              <div key={label} className="bg-white rounded-lg p-4 text-center">
+                <p className="text-sm text-gray-600">{label}</p>
+                <p className="text-2xl font-bold text-gray-900">
+                  {value}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
+
       </div>
     </div>
   );
 }
+
+export default CompositionCharts;
